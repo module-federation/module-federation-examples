@@ -3,9 +3,6 @@ const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack'
 const {
   NativeFederationTypeScriptRemote,
 } = require('@module-federation/native-federation-typescript/webpack');
-const {
-  NativeFederationTestsRemote,
-} = require('@module-federation/native-federation-tests/webpack');
 
 const deps = require('./package.json').dependencies;
 
@@ -13,10 +10,7 @@ const moduleFederationConfig = {
   experiments: { asyncStartup: true },
   name: 'moduleFederationTypescript',
   filename: 'remoteEntry.js',
-  exposes: {
-    './button': './src/components/button',
-    './anotherButton': './src/components/anotherButton',
-  },
+  exposes: require('./exposes.json'),
   shared: {
     ...deps,
     react: { singleton: true, eager: true, requiredVersion: deps.react },
@@ -65,11 +59,7 @@ module.exports = () => ({
     ],
   },
   plugins: [
-    new ModuleFederationPlugin(moduleFederationConfig),
+    new ModuleFederationPlugin({ ...moduleFederationConfig, dts: false }),
     NativeFederationTypeScriptRemote({ moduleFederationConfig }),
-    NativeFederationTestsRemote({
-      moduleFederationConfig,
-      additionalBundlerConfig: { format: 'esm' },
-    }),
   ],
 });

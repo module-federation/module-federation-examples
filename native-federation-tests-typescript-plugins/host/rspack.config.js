@@ -1,8 +1,9 @@
-const path = require('path');
+const path = require('node:path');
+const { ModuleFederationPlugin } = require('@module-federation/enhanced/rspack');
+const { HtmlRspackPlugin } = require('@rspack/core');
 const {
   NativeFederationTypeScriptHost,
 } = require('@module-federation/native-federation-typescript/rspack');
-const { NativeFederationTestsHost } = require('@module-federation/native-federation-tests/rspack');
 
 const deps = require('./package.json').dependencies;
 
@@ -41,8 +42,28 @@ module.exports = () => ({
   resolve: {
     extensions: ['.ts', '.tsx', '.js', '.d.ts'],
   },
+  module: {
+    rules: [
+      {
+        test: /\.tsx?$/,
+        exclude: /node_modules/,
+        loader: 'builtin:swc-loader',
+        options: {
+          jsc: {
+            parser: { syntax: 'typescript', tsx: true },
+            transform: { react: { runtime: 'automatic' } },
+          },
+        },
+      },
+    ],
+  },
   plugins: [
+    new ModuleFederationPlugin({
+      ...moduleFederationConfig,
+      experiments: { asyncStartup: true },
+      dts: false,
+    }),
+    new HtmlRspackPlugin({ template: './public/index.html' }),
     NativeFederationTypeScriptHost({ moduleFederationConfig }),
-    NativeFederationTestsHost({ moduleFederationConfig }),
   ],
 });
