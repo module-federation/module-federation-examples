@@ -1,56 +1,9 @@
-## Getting Started
+# Next.js host with React navigation
 
-# Install dependencies
+The [Next.js page](./host/pages/index.js) uses `next/dynamic` with `ssr: false` to load `remote/Nav` in the browser. The host registers the React remote's entry URL with `@module-federation/runtime`. Only the [React remote](./remote/webpack.config.js) needs a federation build plugin.
 
-```bash
-yarn install
-```
+Run `pnpm install` at the repository root, then run `pnpm start` in this directory. Open [the host](http://localhost:8080/) to see the navigation bar. The [standalone React app](http://localhost:8081/) serves the remote entry.
 
-# Start remote
-
-```
-cd ./remote
-
-yarn build
-
-yarn serve
-```
-
-# Start host
-
-```
-cd ./host
-
-yarn build
-
-pnpm run start
-```
-
-```bash
-pnpm run start
-```
-
-Open [http://localhost:8080](http://localhost:8080) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:8080/api/hello](http://localhost:8080/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Run `pnpm run test:e2e` here to check both apps in Chromium.
 
 <img width="0" height="0" alt="" src="https://www.google-analytics.com/g/collect?v=2&tid=G-DRPXW0EEVT&cid=ae045149-9d17-0367-bbb0-11c41d92b411&en=readme_view&ep.repository=module-federation-examples&ep.example=react-nextjs&ep.readme_path=react-nextjs%2Fnextjs-host-react-remote%2FREADME.md&dl=https%3A%2F%2Fgithub.com%2Fmodule-federation%2Fmodule-federation-examples%2Ftree%2Fmaster%2Freact-nextjs%2Fnextjs-host-react-remote&dt=ModuleFederationExamples+react-nextjs%2Fnextjs-host-react-remote%2FREADME.md">

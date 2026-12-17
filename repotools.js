@@ -43,12 +43,6 @@ const CONFIG = [
     targetVersion: 'latest',
   },
   {
-    packageName: '@module-federation/nextjs-mf',
-    shouldUpdate: true,
-    versionToCheck: '9.2.2',
-    targetVersion: 'latest',
-  },
-  {
     packageName: '@module-federation/runtime',
     shouldUpdate: true,
     versionToCheck: '9.2.2',

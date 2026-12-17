@@ -63,16 +63,11 @@ async function aggressiveKillPorts(ports) {
   }
 }
 
-async function aggressiveKillPort(port) {
-  await aggressiveKillPorts([port]);
-}
-
 async function cleanupAllPorts() {
   const reactConsumerPorts = [3001, 3002, 3003, 3004, 3005, 3006, 3007];
   const exposePorts = [4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007];
-  const nextConsumerPorts = [8081, 8082, 8083, 8184];
 
-  const allPorts = [...reactConsumerPorts, ...exposePorts, ...nextConsumerPorts];
+  const allPorts = [...reactConsumerPorts, ...exposePorts];
 
   console.log('[aggressive-cleanup] Starting aggressive port cleanup...');
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -92,4 +87,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { aggressiveKillPort, aggressiveKillPorts, cleanupAllPorts };
+module.exports = { aggressiveKillPorts, cleanupAllPorts };

@@ -6,31 +6,6 @@ export class Constants {
       app2: 'self-healing/app2/webpack.config.js',
     },
     serverSideRenderOnlyChangeFilePath: 'server-side-render-only/remoteServer/SharedComponent.js',
-    nextJsHostReactRemoteApp: {
-      files: {
-        root: 'react-nextjs/nextjs-host-react-remote/host/pages/index.js',
-        changedContent: 'react-nextjs/nextjs-host-react-remote/e2e/fixtures/changedContent.js',
-        originalContent: 'react-nextjs/nextjs-host-react-remote/e2e/fixtures/originalContent.js',
-      },
-    },
-    nextJsHostRemoteApp: {
-      files: {
-        roots: {
-          host: 'react-nextjs/nextjs-host-remote/host/pages/index.js',
-          remote: 'react-nextjs/nextjs-host-remote/remote/pages/index.js',
-        },
-        contents: {
-          original: {
-            host: 'react-nextjs/nextjs-host-remote/e2e/fixtures/host/originalContent.js',
-            remote: 'react-nextjs/nextjs-host-remote/e2e/fixtures/remote/originalContent.js',
-          },
-          changed: {
-            host: 'react-nextjs/nextjs-host-remote/e2e/fixtures/host/changedContent.js',
-            remote: 'react-nextjs/nextjs-host-remote/e2e/fixtures/remote/changedContent.js',
-          },
-        },
-      },
-    },
   };
 
   public static readonly selectorParts = {
@@ -97,14 +72,6 @@ export class Constants {
       baseLink: '/',
       cellLink: '#/',
       react: 'https://reactjs.org',
-      vercel: 'https://vercel.com',
-      nextJs: 'https://nextjs.org/',
-      nextJsAppsCardsLinks: [
-        'https://nextjs.org/docs',
-        'https://nextjs.org/learn/foundations/about-nextjs',
-        'https://github.com/vercel/next.js/tree/canary/examples',
-        'https://vercel.com',
-      ],
     },
     typeScript: 'typescript',
     commonMicroFrontendsAppsCardsSymbolsNames: {
@@ -193,8 +160,6 @@ export class Constants {
         start: 'Get started by editing pages/index.js',
         engine: 'Powered by',
         welcome: 'Welcome to Next.js!',
-        footer:
-          'Scipt is only needed if you are not using the federation @ syntax when setting your remotes.',
       },
     },
   };
@@ -472,34 +437,6 @@ export class Constants {
           "import React from 'react';\n\nconst SharedComponent = () => <div>Updated Shared conponent in test</div>;\n\nexport default SharedComponent;\n",
       },
     },
-    nextJsSsrApp: {
-      shop: 'Shop',
-      checkout: 'Checkout',
-      zeit: 'ZEIT',
-      gitHub: 'GitHub',
-      messages: {
-        welcomeMessage: 'Welcome to Next.js on Webpack 5! ',
-        checkoutMessage: 'This is a federated page owned by localhost:3000',
-      },
-      texts: {
-        text1: 'Data from federated ',
-        text2: 'getInitalProps',
-        text3: 'This came fom checkout !!!',
-        text4: 'And it works like a charm v2',
-        text5: 'To get started, edit pages/index.js and save to reload.',
-        mainShopText: 'This is a federated page owned by localhost:3002',
-      },
-      pages: {
-        checkoutPage: 'checkout page',
-        shopPage: 'Shop Page',
-      },
-      tiles: {
-        documentation: 'Documentation →',
-        learn: 'Next.js Learn →',
-        examples: 'Examples →',
-      },
-      json: '{\n  "userId": 1,\n  "id": 1,\n  "title": "delectus aut autem",\n  "completed": false\n}',
-    },
     sharedStoreCrossFrameworkApp: {
       pageMark: 'Shell',
       componentsTypes: {
@@ -683,12 +620,6 @@ export class Constants {
       regularButton: 'Regular Button',
       loadableButton: 'Loadable Button',
     },
-    reactHostNextJsApp: {
-      remoteComponents: {
-        header: 'This is the React container App hosted at localhost:8080',
-        nav: 'Hello from Remote Nextjs component hosted on localhost:8081',
-      },
-    },
     vueCliApp: {
       sectionsDescriptions: {
         otherSection:
@@ -794,12 +725,6 @@ export class Constants {
     vue3CliDemoApp: {
       aboutTab: 'About',
     },
-    nextJsReactApp: {
-      buttons: {
-        remote: 'Remote Button',
-        nextJS: 'Next JS Button',
-      },
-    },
     rustWasmApp: {
       buttonsNames: ['Play ▶️', 'Tick 🔂', 'Reset ♻️', 'Stop 🛑'],
     },
@@ -817,12 +742,6 @@ export class Constants {
       vueAsApplicationTitle: 'Vue Remote Create App Content',
       interactionTextInitial: 'Some Content',
       interactionTextChanged: 'Interaction Works',
-    },
-    nextJSv12App: {
-      federatedButton: {
-        name: 'Federated Catch All',
-        header: 'PDP!!!',
-      },
     },
   };
 
@@ -939,7 +858,6 @@ export class Constants {
     federatedStyles: {
       header: 'Federated Styles',
       reactAppContainer: 'React App Container',
-      nextJsAppContainer: 'NextJs App Container',
       buttonsText: {
         red: 'Red className Button Federated Css injected',
         black: 'Black Button Federated Css variables inject and used in internal css',
@@ -996,9 +914,6 @@ export class Constants {
           page: 'This is the Remote App',
         },
       },
-    },
-    nextJsHostRemoteApp: {
-      remoteComponentMessage: 'Hello from Remote Nextjs component',
     },
   };
 
@@ -1112,19 +1027,6 @@ export class Constants {
       },
       aboutTab: '#/about',
     },
-    nextJsSsrApp: {
-      shop: '/shop',
-      checkout: '/checkout',
-      zeitGitHub: 'https://github.com/zeit/next.js',
-      zeit: 'https://zeit.co/now',
-      documentation: 'https://nextjs.org/docs',
-      learn: 'https://nextjs.org/learn',
-      examples: 'https://github.com/zeit/next.js/tree/master/examples',
-      vercelGitHub: 'https://github.com/vercel/next.js',
-      vercelHome: 'https://vercel.com/home',
-      learnAboutNext: 'https://nextjs.org/learn/foundations/about-nextjs',
-      deprecatedMainExamples: 'https://github.com/vercel/next.js/tree/deprecated-main/examples',
-    },
     comprehensiveDemoApp: {
       gitHub: 'https://github.com/module-federation/mfe-webpack-demo',
       app3: 'http://localhost:3003/',
@@ -1151,15 +1053,6 @@ export class Constants {
     reactNestedRoutersApp: {
       pageB: '/page-b',
       app1: '/app-1',
-    },
-    nextJsHostReactRemoteApp: {
-      nextJsLink: 'https://nextjs.org/',
-      cardsLinks: [
-        'https://nextjs.org/docs',
-        'https://nextjs.org/learn/foundations/about-nextjs',
-        'https://github.com/vercel/next.js/tree/canary/examples',
-        Constants.commonConstantsData.commonLinks.vercel,
-      ],
     },
     angular11SkullyApp: {
       product: '/product',

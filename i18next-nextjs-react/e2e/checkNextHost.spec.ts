@@ -1,192 +1,39 @@
-import { test } from '@playwright/test';
-
-import { BaseMethods } from '../../playwright-e2e/common/base';
-import { baseSelectors } from '../../playwright-e2e/common/selectors';
+import { expect, test, type Page } from '@playwright/test';
 import { Constants } from '../../playwright-e2e/fixtures/constants';
 
-const translations = Constants.updatedConstantsData.reactAppsTranslations;
+const { nextHost, remote } = Constants.updatedConstantsData.reactAppsTranslations;
 
-test.describe('i18next Nextjs React - Next Host', () => {
-  let basePage: BaseMethods;
+async function expectLanguage(page: Page, language: 'english' | 'francais') {
+  for (const section of [nextHost, remote]) {
+    const { title, text, button } = section[language];
+    await expect(page.getByText(title, { exact: true })).toBeVisible();
+    await expect(page.getByText(text, { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: button, exact: true })).toBeVisible();
+  }
+}
 
+test.describe('i18next Next.js host', () => {
   test.beforeEach(async ({ page }) => {
-    basePage = new BaseMethods(page);
-    await basePage.openLocalhost({ number: 3000 });
+    const entry = page.waitForResponse('http://localhost:3002/remoteEntry.js');
+    await page.goto('/');
+    expect((await entry).ok()).toBe(true);
+    await expectLanguage(page, 'english');
   });
 
-  test('Check the content exist on Next host', async () => {
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.button,
-      visibilityState: 'be.visible',
+  for (const [name, source] of Object.entries({ 'Next.js host': nextHost, 'React remote': remote })) {
+    test(`the ${name} button switches both sections to French and back`, async ({ page }) => {
+      await page.getByRole('button', { name: source.english.button, exact: true }).click();
+      await expectLanguage(page, 'francais');
+      await page.getByRole('button', { name: source.francais.button, exact: true }).click();
+      await expectLanguage(page, 'english');
     });
+  }
 
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.text,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.title,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.title,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.text,
-    });
-  });
-
-  test('Check the language is changed from Next section', async () => {
-    await basePage.clickElementWithText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.button,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.text,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.title,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.title,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.text,
-    });
-
-    await basePage.clickElementWithText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.button,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.text,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.title,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.title,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.text,
-    });
-  });
-
-  test('Check the language is changed from remote child section', async () => {
-    await basePage.clickElementWithText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.button,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.text,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.francais.title,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.title,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.text,
-    });
-
-    await basePage.clickElementWithText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.francais.button,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.text,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.nextHost.english.title,
-    });
-
-    await basePage.checkElementWithTextPresence({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.button,
-      visibilityState: 'be.visible',
-    });
-
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.title,
-    });
-    await basePage.checkElementContainText({
-      selector: baseSelectors.tags.section,
-      text: translations.remote.english.text,
-    });
+  test('restores French after reload without hydration errors', async ({ page }) => {
+    await page.getByRole('button', { name: remote.english.button, exact: true }).click();
+    await expectLanguage(page, 'francais');
+    await page.reload();
+    await expectLanguage(page, 'francais');
+    expect(await page.pageErrors()).toEqual([]);
   });
 });

@@ -21,8 +21,7 @@ playwright-e2e
 │   └── testFixtures.ts
 ├── fixtures
 │   ├── constants.ts
-│   ├── commonTestData.ts
-│   └── nextjsSsr.json
+│   └── commonTestData.ts
 ├── helpers
 │   ├── base-helper.ts
 │   └── file-actions-helper.ts

@@ -2,8 +2,8 @@
   "name": "i18next-nextjs-react_next-host",
   "version": "1.0.0",
   "scripts": {
-    "dev": "rm -rf .next && PORT=3000 NEXT_PRIVATE_LOCAL_WEBPACK=true next dev",
-    "build": "NEXT_PRIVATE_LOCAL_WEBPACK=true next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "PORT=3000 next start",
     "prestart": "node ../../scripts/track-demo-run.js",
     "predev": "node ../../scripts/track-demo-run.js"
@@ -12,6 +12,7 @@
     "name": "Frédéric JAMMES"
   },
   "dependencies": {
+    "@module-federation/runtime": "2.9.5",
     "i18next": "^21.10.0",
     "i18next-browser-languagedetector": "^6.1.8",
     "i18next-shared-lib": "workspace:*",
@@ -21,11 +22,10 @@
     "react-i18next": "^11.18.6"
   },
   "devDependencies": {
-    "@module-federation/nextjs-mf": "8.9.2",
     "@types/node": "20.9.0",
     "@types/react": "18.3.10",
     "@types/react-dom": "18.3.0",
-    "eslint": "9.6.0",
+    "eslint": "8.57.0",
     "eslint-config-next": "14.2.4",
     "typescript": "5.5.3"
   }

@@ -245,6 +245,15 @@ jobs:
           pnpm --filter "${{ matrix.container }}" run --if-present e2e:ci
           (lsof -i tcp:3000-3999 -i tcp:4000-4999 -i tcp:8080-8100 | awk 'NR!=1 {print $2}' | xargs -r kill) 2> /dev/null
 
+      - name: Locate the workspace for test reports
+        id: workspace
+        if: always()
+        env:
+          PACKAGE_NAME: ${{ matrix.container }}
+        run: |
+          pnpm --filter "$PACKAGE_NAME" list --depth -1 --json |
+            jq -r '.[] | "dir=\(.path)"' >> "$GITHUB_OUTPUT"
+
       - name: Create artifacts for test reports
         id: create-artifacts-test-reports
         uses: actions/upload-artifact@v4
@@ -253,6 +262,6 @@ jobs:
           name: test-results-${{ matrix.container }}
           path: |
             playwright-e2e/results/allure-results
-            ${{ matrix.container }}/playwright-report
-            ${{ matrix.container }}/test-results
+            ${{ steps.workspace.outputs.dir || matrix.container }}/playwright-report
+            ${{ steps.workspace.outputs.dir || matrix.container }}/test-results
           retention-days: 7

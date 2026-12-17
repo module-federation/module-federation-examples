@@ -1,5 +1,5 @@
 {
-  "name": "nextjs-host-react-remote",
+  "name": "nextjs-host-react-nav",
   "private": true,
   "version": "0.0.0",
   "description": "",
@@ -7,6 +7,7 @@
   "scripts": {
     "start": "pnpm --filter nextjs-host-react-remote_* --parallel run start",
     "test:e2e": "playwright test",
+    "e2e:ci": "pnpm run test:e2e",
     "prestart": "node ../../scripts/track-demo-run.js"
   },
   "author": "Omher",

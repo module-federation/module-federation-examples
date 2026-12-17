@@ -1,94 +1,37 @@
-# Federated Styles Example
+# Federated styles in React
 
-- `expose-remotes` apps exposes components with a different types of components styling.
-- `consumers-nextjs` NextJs apps consumes exposed components in different combinations.
-- `consumers-react` React apps consumes exposed components in different combinations.
+The apps in [expose-remotes](./expose-remotes/) expose styled buttons. The [React hosts](./consumers-react/) render them separately and together so you can see which styles affect other components.
 
-# Reason
+## Run a host
 
-To show examples of how different types of styling could be federated.
+Run `pnpm install` at the repository root. In this directory, run `pnpm run start:react:combination-of-4` and open the [combined view](http://localhost:3001/#/combined). Each command below starts one host and all eight remotes. Stop the current example before starting another.
 
-# Comparison Table
+| Command | Host port |
+| --- | --- |
+| `pnpm run start:react:any-combination` | 3000 |
+| `pnpm run start:react:combination-of-4` | 3001 |
+| `pnpm run start:react:combination-of-5` | 3002 |
+| `pnpm run start:react:css-styled-component` | 3003 |
+| `pnpm run start:react:css-module-and-jss` | 3004 |
+| `pnpm run start:react:less-scss` | 3005 |
+| `pnpm run start:react:tailwind-global-and-less` | 3006 |
+| `pnpm run start:react:tailwind-module-and-jss` | 3007 |
 
-|           Exposed Styling | React                            | NextJs                           |
-| ------------------------: | -------------------------------- | -------------------------------- |
-|                       Css | can import (affect global)       | can import (affect global)       |
-|                      Scss | can import (affect global)       | can import (affect global)       |
-|                      Less | can import (affect global)       | can import (affect global)       |
-|                Css Module | can import (affect encapsulated) | can import (affect encapsulated) |
-|                 react-jss | can import (affect encapsulated) | can import (affect encapsulated) |
-|         styled-components | can import (affect encapsulated) | can import (affect encapsulated) |
-|  tailwind css (as module) | can import (affect encapsulated) | can import (affect encapsulated) |
-| tailwind styled component | can import (affect encapsulated) | can import (affect encapsulated) |
-|      Css variables in css | can import (affect global)       | can import (affect global)       |
+The custom host starts with SCSS and styled-components. To change the combination, edit its [remote configuration](./consumers-react/any-combination/mf-plugin.config.js) and [page list](./consumers-react/any-combination/src/pages/consumed-routes.js).
 
-# Running Expose Remotes
+## Run the remotes on their own
 
-Command `start:expose-all` will run remotes `http://localhost:4000-4008/` with exposed components
+Run `pnpm run start:expose-all` in this directory. Open a remote to see the button outside the host.
 
-# Running Demo React
-
-Commands will run host react App on `http://localhost:3001-3008/`
-
-- `start:react:jss-tailwind-component`
-- `start:react:css-styled-component`
-- `start:react:less-scss`
-- `start:react:css-module-and-jss`
-- `start:react:tailwind-global-and-less`
-- `start:react:tailwind-module-and-jss`
-- `start:react:combination-of-5`
-- `start:react:combination-of-4`
-
-Since there are 9! variants of remotes combinations you are able to create and run your own `start:react:any-combination --scopes=@federated-css/{REQUIRED_COMBINATION_OF_REMOTES}`
-
-ex. `pnpm run start:react:any-combination @federated-css/{expose-css,expose-scss,expose-less,expose-tailwind-css-global}`
-it will run all required expose remotes and creates host app with provided depth.
-Note. you don't need to start required remotes separately for this command.
-
-|           Available Scopes |
-| -------------------------: |
-|                 expose-css |
-|          expose-css-module |
-|                 expose-jss |
-|                expose-less |
-|                expose-scss |
-|    expose-styled-component |
-| expose-tailwind-css-global |
-| expose-tailwind-css-module |
-
-# Running Demo NextJs
-
-Commands will run host NextJs App on `http://localhost:8081-8184/` (ports 8081, 8082, 8083, 8184).
-
--`start:nextjs:combination-of-4` -`start:nextjs:jss-tailwind-global` -`start:nextjs:jss-css-and-tailwind-module` -`start:nextjs:less-and-styled-component`
-
-Since there are 9! variants of remotes combinations you are able to create and run your own `start:nextjs:any-combination --scopes=@federated-css/{REQUIRED_COMBINATION_OF_REMOTES}`
-
-ex. `pnpm run start:nextjs:any-combination @federated-css/{expose-css,expose-scss,expose-less,expose-tailwind-css-global}`
-it will run all required expose remotes and creates host app with provided depth.
-Note. you don't need to start required remotes separately for this command.
-
-|           Available Scopes |
-| -------------------------: |
-|                 expose-css |
-|          expose-css-module |
-|                 expose-jss |
-|                expose-less |
-|                expose-scss |
-|    expose-styled-component |
-| expose-tailwind-css-global |
-| expose-tailwind-css-module |
-
-- [localhost:3001](http://localhost:3001/) (React HOST)
-- [localhost:8080](http://localhost:8080/) (NextJs HOST)
-- [localhost:4000](http://localhost:4000/) (STANDALONE REMOTE)
-- [localhost:4001](http://localhost:4001/) (STANDALONE REMOTE)
-- [localhost:4002](http://localhost:4002/) (STANDALONE REMOTE)
-- [localhost:4003](http://localhost:4003/) (STANDALONE REMOTE)
-- [localhost:4004](http://localhost:4004/) (STANDALONE REMOTE)
-- [localhost:4005](http://localhost:4005/) (STANDALONE REMOTE)
-- [localhost:4006](http://localhost:4006/) (STANDALONE REMOTE)
-- [localhost:4007](http://localhost:4007/) (STANDALONE REMOTE)
-- [localhost:4008](http://localhost:4008/) (STANDALONE REMOTE)
+| Remote | Style scope |
+| --- | --- |
+| [CSS and CSS variables](http://localhost:4000/) | Global |
+| [CSS Modules](http://localhost:4001/) | Component |
+| [React JSS](http://localhost:4002/) | Component |
+| [Less](http://localhost:4003/) | Global |
+| [SCSS](http://localhost:4004/) | Global |
+| [styled-components](http://localhost:4005/) | Component |
+| [Tailwind CSS](http://localhost:4006/) | Global |
+| [Tailwind CSS Modules](http://localhost:4007/) | Component |
 
 <img width="0" height="0" alt="" src="https://www.google-analytics.com/g/collect?v=2&tid=G-DRPXW0EEVT&cid=ae045149-9d17-0367-bbb0-11c41d92b411&en=readme_view&ep.repository=module-federation-examples&ep.example=federated-css&ep.readme_path=federated-css%2FREADME.md&dl=https%3A%2F%2Fgithub.com%2Fmodule-federation%2Fmodule-federation-examples%2Ftree%2Fmaster%2Ffederated-css&dt=ModuleFederationExamples+federated-css%2FREADME.md">

@@ -3,9 +3,18 @@ import Image from 'next/image';
 import styles from '../styles/Home.module.css';
 import dynamic from 'next/dynamic';
 
-const ReactRemoteComponent = dynamic(() => import('remote/Nav'), {
-  ssr: false,
-});
+const ReactRemoteComponent = dynamic(
+  async () => {
+    const { createInstance } = await import('@module-federation/runtime');
+    const host = createInstance({
+      name: 'host',
+      remotes: [{ name: 'remote', entry: 'http://localhost:8081/remoteEntry.js' }],
+    });
+    const nav = await host.loadRemote('remote/Nav');
+    return nav.default;
+  },
+  { ssr: false },
+);
 
 export default function Home() {
   return (

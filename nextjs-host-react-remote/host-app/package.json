@@ -2,25 +2,21 @@
   "name": "nextjs-react_host-app",
   "version": "0.1.0",
   "scripts": {
-    "dev": "rm -rf ./.next && NEXT_PRIVATE_LOCAL_WEBPACK=true NODE_OPTIONS=\"--max_old_space_size=8000\"  next dev",
-    "build": "NEXT_PRIVATE_LOCAL_WEBPACK=true next build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "prestart": "node ../../scripts/track-demo-run.js",
     "predev": "node ../../scripts/track-demo-run.js"
   },
   "dependencies": {
-    "@module-federation/nextjs-mf": "8.9.2",
-    "@stitches/react": "^1.2.8",
+    "@module-federation/runtime": "2.9.5",
     "next": "^14.2.13",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "eslint": "9.6.0",
-    "eslint-config-next": "14.2.4",
-    "webpack": "5.113.0",
-    "webpack-cli": "5.1.4",
-    "webpack-dev-server": "5.0.4"
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.4"
   }
 }
