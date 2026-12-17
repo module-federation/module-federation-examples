@@ -3,7 +3,6 @@ const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack'
 const {
   NativeFederationTypeScriptHost,
 } = require('@module-federation/native-federation-typescript/webpack');
-const { NativeFederationTestsHost } = require('@module-federation/native-federation-tests/webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 const deps = require('./package.json').dependencies;
@@ -63,9 +62,8 @@ module.exports = () => ({
     ],
   },
   plugins: [
-    new ModuleFederationPlugin(moduleFederationConfig),
+    new ModuleFederationPlugin({ ...moduleFederationConfig, dts: false }),
     NativeFederationTypeScriptHost({ moduleFederationConfig }),
-    NativeFederationTestsHost({ moduleFederationConfig }),
     new HtmlWebpackPlugin({ template: './public/index.html' }),
   ],
 });

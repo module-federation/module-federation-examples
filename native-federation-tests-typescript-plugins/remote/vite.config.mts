@@ -1,16 +1,14 @@
-import { NativeFederationTestsRemote } from '@module-federation/native-federation-tests/vite';
+import { federation } from '@module-federation/vite';
 import { NativeFederationTypeScriptRemote } from '@module-federation/native-federation-typescript/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import exposes from './exposes.json';
 import packageJson from './package.json';
 
 const moduleFederationConfig = {
   name: 'moduleFederationTypescript',
   filename: 'remoteEntry.js',
-  exposes: {
-    './button': './src/components/button',
-    './anotherButton': './src/components/anotherButton',
-  },
+  exposes,
   shared: {
     ...packageJson.dependencies,
     react: { singleton: true, eager: true, requiredVersion: packageJson.dependencies.react },
@@ -24,21 +22,20 @@ const moduleFederationConfig = {
 
 export default defineConfig({
   plugins: [
+    federation({ ...moduleFederationConfig, dts: false }),
     react(),
     NativeFederationTypeScriptRemote({ moduleFederationConfig }),
-    NativeFederationTestsRemote({ moduleFederationConfig }),
   ],
+  build: { target: 'esnext' },
   server: {
     port: 3000,
+    origin: 'http://localhost:3000',
     proxy: {
       '/@mf-types.zip': {
         target: 'http://localhost:3000',
         changeOrigin: true,
         rewrite: () => `/@fs/${process.cwd()}/dist/@mf-types.zip`,
       },
-    },
-    fs: {
-      allow: ['./dist', './src'],
     },
   },
 });
