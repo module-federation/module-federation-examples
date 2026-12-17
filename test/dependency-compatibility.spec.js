@@ -35,7 +35,7 @@ test('all Enhanced installations resolve the compatible Webpack compiler', () =>
     fs.readFileSync(path.resolve(__dirname, '../pnpm-lock.yaml'), 'utf8'),
   );
   const installations = Object.entries(lockfile.snapshots).filter(([name]) =>
-    name.startsWith('@module-federation/enhanced@2.9.3('),
+    name.startsWith('@module-federation/enhanced@'),
   );
 
   expect(installations.length).toBeGreaterThan(0);
