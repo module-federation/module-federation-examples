@@ -1,6 +1,6 @@
 import type { NextPage } from 'next';
 import dynamic from 'next/dynamic';
-import React, { type ComponentType, type MouseEvent } from 'react';
+import React, { useEffect, useState, type ComponentType, type MouseEvent } from 'react';
 import i18nService, * as service from 'i18next-shared-lib/lib/i18nService';
 import * as translation from 'i18next-shared-lib/lib/useInstanceTranslation';
 import sharedLib from 'i18next-shared-lib/package.json';
@@ -38,7 +38,12 @@ const ReactRemoteContent = dynamic(
 );
 
 const Home: NextPage = () => {
-  const { t } = useNextHostTranslation('next-main');
+  const { t: translate, i18n } = useNextHostTranslation('next-main');
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+
+  // Match the static HTML before using the language saved in the browser.
+  const t = hydrated ? translate : i18n.getFixedT('en', 'next-main');
 
   const switchLanguage = () => {
     i18nService.switchLanguage();

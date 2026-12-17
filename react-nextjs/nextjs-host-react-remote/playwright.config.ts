@@ -36,6 +36,7 @@ export default defineConfig({
     {
       command: 'pnpm run start',
       cwd: 'host',
+      env: { WATCHPACK_POLLING: '250' },
       url: 'http://localhost:8080/',
       reuseExistingServer: !isCI,
       timeout: 180_000,

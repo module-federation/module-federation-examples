@@ -1,36 +1,18 @@
-# i18next using module federation
+# Share a language across React components with i18next
 
-This example shows how to use dedicated instances of i18next in micro frontends.
+Run `pnpm install` at the repository root, then run `pnpm start` in this directory.
 
-Every micro frontend must be able to change language from any of them while impacting every single one of them.
+Open the [Next.js host](http://localhost:3000/) or the [React host](http://localhost:3001/). Click either language button. Both the host and the embedded [React remote](http://localhost:3002/) switch between English and French. Reload the page to see the saved language.
 
-# Architecture
+Run `pnpm run e2e:ci` in this directory to check both hosts and the remote in Chromium.
 
-This example is made of 4 packages :
+## How the host and remote share a language
 
-- Next-Host
-- React-Host
-- React-Remote
-- I18Next-Shared-lib
+Each component has its own translations and i18next instance. The [shared service](./i18next-shared-lib/src/i18nService.ts) registers those instances and changes their language together.
 
-## Next-Host
+The [Next.js host](./next-host/pages/index.tsx) loads `reactRemote/Content` in the browser with `@module-federation/runtime` and `next/dynamic`. It shares React, `i18nService` and `useInstanceTranslation` with the remote. The host renders English first to match the static HTML, then uses the language saved in the browser.
 
-The [Next.js host](./next-host/pages/index.tsx) loads `reactRemote/Content` in the browser with `@module-federation/runtime` and `next/dynamic`. It shares React and the two `i18next-shared-lib` modules with the remote. Each component owns its translations, and either button can switch the language for both.
-
-Run `pnpm install` at the repository root and `pnpm start` in this directory. Open [the Next.js host](http://localhost:3000/), [the React host](http://localhost:3001/), or [the React remote](http://localhost:3002/).
-
-## React-Host
-
-This is a simple react application, using a dedicated i18next instance for internationalization, showing a single button to change language.
-It is using a component exposed by React-Remote.
-
-## React-remote
-
-This is a micro frontend, using a dedicated i18next instance for internationalization, exposing a single component with a button to change language.
-
-## Lib
-
-A shared lib sharing a module to handle i18next instances
+The [React host](./react-host/src/App.tsx) loads the same [remote component](./react-remote/src/Content.tsx) with `React.lazy`.
 
 [Playwright testing guide](../playwright-e2e/README.md)
 
