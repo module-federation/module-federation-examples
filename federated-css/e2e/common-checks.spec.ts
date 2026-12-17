@@ -11,33 +11,12 @@ type ButtonConfig = {
 type AppConfig = {
   port: number;
   buttons: ButtonConfig[];
-  isNextJs?: boolean;
 };
 
 const { css, cssModule, jss, less, scss, styledComponent, tailwindGlobal, tailwindModule } =
   Constants.fullTestData.federatedCssTestData;
 
 const appsUnderTest: AppConfig[] = [
-  {
-    port: 8081,
-    buttons: [css, scss, less, tailwindGlobal],
-    isNextJs: true,
-  },
-  {
-    port: 8083,
-    buttons: [cssModule, jss, tailwindModule],
-    isNextJs: true,
-  },
-  {
-    port: 8082,
-    buttons: [jss, tailwindGlobal],
-    isNextJs: true,
-  },
-  {
-    port: 8184,
-    buttons: [styledComponent, less],
-    isNextJs: true,
-  },
   {
     port: 3001,
     buttons: [css, scss, less, tailwindGlobal],
@@ -100,32 +79,12 @@ const appsUnderTest: AppConfig[] = [
   },
 ];
 
-const buildUrl = (port: number, route?: string): string => {
-  if (!route) {
-    return `http://localhost:${port}/`;
-  }
-
-  if (route.startsWith('#')) {
-    return `http://localhost:${port}/${route}`;
-  }
-
-  if (route.startsWith('/')) {
-    return `http://localhost:${port}${route}`;
-  }
-
-  return `http://localhost:${port}/${route}`;
-};
-
-const combinedPath = (app: AppConfig): string => `${app.isNextJs ? '' : '#/'}combined`;
-
-const pagePath = (app: AppConfig, button: ButtonConfig): string =>
-  app.buttons.length > 1 ? `${app.isNextJs ? '' : '#/'}${button.path}` : '';
-
 test.describe('Federated CSS registry', () => {
   for (const app of appsUnderTest) {
     for (const button of app.buttons) {
       test(`port ${app.port} renders ${button.path}`, async ({ page }) => {
-        await page.goto(buildUrl(app.port, pagePath(app, button)), {
+        const route = app.buttons.length > 1 ? `#/${button.path}` : '';
+        await page.goto(`http://localhost:${app.port}/${route}`, {
           waitUntil: 'domcontentloaded',
         });
 
@@ -141,7 +100,7 @@ test.describe('Federated CSS registry', () => {
 
     if (app.buttons.length > 1) {
       test(`port ${app.port} combined view exposes federated styles`, async ({ page }) => {
-        await page.goto(buildUrl(app.port, combinedPath(app)), {
+        await page.goto(`http://localhost:${app.port}/#/combined`, {
           waitUntil: 'domcontentloaded',
         });
 

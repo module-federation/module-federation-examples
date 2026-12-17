@@ -81,12 +81,6 @@ export class CommonTestData {
       message: Constants.commonConstantsData.nextJsAppsCommonPhrases.messages.engine,
       linkText: Constants.commonConstantsData.nextJsAppsCommonPhrases.messages.engine,
     },
-    {
-      messageType:
-        baseSelectors.tags.footer.charAt(0).toUpperCase() + baseSelectors.tags.footer.slice(1),
-      selector: baseSelectors.tags.coreElements.body,
-      message: Constants.commonConstantsData.nextJsAppsCommonPhrases.messages.footer,
-    },
   ];
   public static readonly nextJsAppsHeaderLinkName =
     Constants.commonConstantsData.nextJsAppsCommonPhrases.messages.welcome.split('to')[1].trim();

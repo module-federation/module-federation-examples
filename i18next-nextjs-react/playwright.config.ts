@@ -28,7 +28,7 @@ export default defineConfig({
     },
     {
       command: 'pnpm --filter i18next-nextjs-react_react-remote start:live',
-      url: 'http://localhost:3002',
+      url: 'http://localhost:3002/remoteEntry.js',
       timeout: 360_000,
       reuseExistingServer: !process.env.CI,
     },

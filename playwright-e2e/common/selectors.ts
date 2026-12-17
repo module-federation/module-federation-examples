@@ -179,10 +179,6 @@ export const selectors = {
       remote: '[data-e2e="REMOTE_BUTTON"]',
     },
   },
-  nextJsSsrApp: {
-    nextApp: '#__next',
-    heroSection: '.hero',
-  },
   completeReactCaseApp: {
     toolTip: '.tool-tip',
   },

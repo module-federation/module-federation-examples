@@ -30,10 +30,9 @@ export default defineConfig({
   globalTeardown: './e2e/global-teardown.ts',
   webServer: [
     {
-      // Build/serve exposes and consumers-react; start next consumers; wait for all ports
       command: 'node scripts/start-all.cjs',
       cwd: __dirname,
-      port: 8081,
+      url: 'http://localhost:4007/remoteEntry.js',
       reuseExistingServer: reuseExisting,
       timeout: 480_000,
     },

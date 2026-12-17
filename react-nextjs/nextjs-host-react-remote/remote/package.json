@@ -20,7 +20,7 @@
     "webpack-cli": "5.1.4"
   },
   "scripts": {
-    "start": "concurrently \"npm run watch\" \"npm run serve\"",
+    "start": "concurrently \"pnpm run watch\" \"pnpm run serve\"",
     "watch": "webpack --watch",
     "build": "webpack --mode production",
     "serve": "serve dist -p 8081",

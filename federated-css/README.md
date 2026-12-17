@@ -1,7 +1,6 @@
 # Federated Styles Example
 
 - `expose-remotes` apps exposes components with a different types of components styling.
-- `consumers-nextjs` NextJs apps consumes exposed components in different combinations.
 - `consumers-react` React apps consumes exposed components in different combinations.
 
 # Reason
@@ -10,17 +9,17 @@ To show examples of how different types of styling could be federated.
 
 # Comparison Table
 
-|           Exposed Styling | React                            | NextJs                           |
-| ------------------------: | -------------------------------- | -------------------------------- |
-|                       Css | can import (affect global)       | can import (affect global)       |
-|                      Scss | can import (affect global)       | can import (affect global)       |
-|                      Less | can import (affect global)       | can import (affect global)       |
-|                Css Module | can import (affect encapsulated) | can import (affect encapsulated) |
-|                 react-jss | can import (affect encapsulated) | can import (affect encapsulated) |
-|         styled-components | can import (affect encapsulated) | can import (affect encapsulated) |
-|  tailwind css (as module) | can import (affect encapsulated) | can import (affect encapsulated) |
-| tailwind styled component | can import (affect encapsulated) | can import (affect encapsulated) |
-|      Css variables in css | can import (affect global)       | can import (affect global)       |
+|           Exposed Styling | React                            |
+| ------------------------: | -------------------------------- |
+|                       Css | can import (affect global)       |
+|                      Scss | can import (affect global)       |
+|                      Less | can import (affect global)       |
+|                Css Module | can import (affect encapsulated) |
+|                 react-jss | can import (affect encapsulated) |
+|         styled-components | can import (affect encapsulated) |
+|  tailwind css (as module) | can import (affect encapsulated) |
+| tailwind styled component | can import (affect encapsulated) |
+|      Css variables in css | can import (affect global)       |
 
 # Running Expose Remotes
 
@@ -56,31 +55,7 @@ Note. you don't need to start required remotes separately for this command.
 | expose-tailwind-css-global |
 | expose-tailwind-css-module |
 
-# Running Demo NextJs
-
-Commands will run host NextJs App on `http://localhost:8081-8184/` (ports 8081, 8082, 8083, 8184).
-
--`start:nextjs:combination-of-4` -`start:nextjs:jss-tailwind-global` -`start:nextjs:jss-css-and-tailwind-module` -`start:nextjs:less-and-styled-component`
-
-Since there are 9! variants of remotes combinations you are able to create and run your own `start:nextjs:any-combination --scopes=@federated-css/{REQUIRED_COMBINATION_OF_REMOTES}`
-
-ex. `pnpm run start:nextjs:any-combination @federated-css/{expose-css,expose-scss,expose-less,expose-tailwind-css-global}`
-it will run all required expose remotes and creates host app with provided depth.
-Note. you don't need to start required remotes separately for this command.
-
-|           Available Scopes |
-| -------------------------: |
-|                 expose-css |
-|          expose-css-module |
-|                 expose-jss |
-|                expose-less |
-|                expose-scss |
-|    expose-styled-component |
-| expose-tailwind-css-global |
-| expose-tailwind-css-module |
-
 - [localhost:3001](http://localhost:3001/) (React HOST)
-- [localhost:8080](http://localhost:8080/) (NextJs HOST)
 - [localhost:4000](http://localhost:4000/) (STANDALONE REMOTE)
 - [localhost:4001](http://localhost:4001/) (STANDALONE REMOTE)
 - [localhost:4002](http://localhost:4002/) (STANDALONE REMOTE)

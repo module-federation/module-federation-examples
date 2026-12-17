@@ -8,10 +8,9 @@ export default defineConfig({
   expect: {
     timeout: 15_000,
   },
-  fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
-  workers: isCI ? 1 : undefined,
+  workers: 1,
   reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }], ['list']],
   use: {
     baseURL: 'http://localhost:8080',
@@ -30,14 +29,14 @@ export default defineConfig({
     {
       command: 'pnpm run start',
       cwd: 'remote',
-      port: 8081,
+      url: 'http://localhost:8081/remoteEntry.js',
       reuseExistingServer: !isCI,
       timeout: 180_000,
     },
     {
       command: 'pnpm run start',
       cwd: 'host',
-      port: 8080,
+      url: 'http://localhost:8080/',
       reuseExistingServer: !isCI,
       timeout: 180_000,
     },

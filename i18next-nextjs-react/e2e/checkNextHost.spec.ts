@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import { BaseMethods } from '../../playwright-e2e/common/base';
 import { baseSelectors } from '../../playwright-e2e/common/selectors';
@@ -11,7 +11,9 @@ test.describe('i18next Nextjs React - Next Host', () => {
 
   test.beforeEach(async ({ page }) => {
     basePage = new BaseMethods(page);
+    const entry = page.waitForResponse('http://localhost:3002/remoteEntry.js');
     await basePage.openLocalhost({ number: 3000 });
+    expect((await entry).ok()).toBe(true);
   });
 
   test('Check the content exist on Next host', async () => {

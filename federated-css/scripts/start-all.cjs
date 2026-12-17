@@ -2,7 +2,7 @@ const { spawn } = require('node:child_process');
 const waitOn = require('wait-on');
 const path = require('node:path');
 const fs = require('node:fs');
-const { aggressiveKillPort, aggressiveKillPorts } = require('./aggressive-port-cleanup.cjs');
+const { aggressiveKillPorts } = require('./aggressive-port-cleanup.cjs');
 
 const WAIT_TIMEOUT = 480000;
 const isReadyStatus = status => status >= 200 && status < 400;
@@ -22,17 +22,6 @@ function isPortInUse(port) {
 function forceKillPort(port) {
   try { execSync(`lsof -ti:${port} | xargs kill -9`, { stdio: 'ignore' }); } catch {}
   try { execSync(`fuser -k ${port}/tcp`, { stdio: 'ignore' }); } catch {}
-}
-
-function diagnosePort(port, label) {
-  try {
-    const ssout = execSync(`ss -ltnp | grep :${port} || true`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (ssout) console.log(`[federated-css] diag ${label} port ${port}: ${ssout}`);
-  } catch {}
-  try {
-    const lsofout = execSync(`lsof -nPiTCP -sTCP:LISTEN | grep :${port} || true`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (lsofout) console.log(`[federated-css] diag ${label} port ${port} (lsof): ${lsofout}`);
-  } catch {}
 }
 
 async function ensurePortFree(port, timeoutMs = 15000) {
@@ -92,11 +81,6 @@ async function waitForReady(proc, resources, label, timeout = WAIT_TIMEOUT) {
   }
 }
 
-async function ensureExit(proc) {
-  if (proc.exitCode != null || proc.signalCode != null) return;
-  await new Promise(resolve => proc.once('exit', resolve));
-}
-
 async function main() {
   const reactConsumers = [
     { dir: 'combination-of-4', port: 3001, serve: true },
@@ -110,25 +94,11 @@ async function main() {
 
   const exposes = [4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007];
 
-  const nextConsumers = [
-    { dir: 'jss-css-and-tailwind-module', port: 8083 },
-    { dir: 'jss-and-tailwind-global', port: 8082 },
-    { dir: 'less-and-styled-component', port: 8184 },
-    { dir: 'combination-of-4', port: 8081 },
-  ];
-
   const procs = [];
-
-  const removeProc = proc => {
-    const index = procs.indexOf(proc);
-    if (index !== -1) {
-      procs.splice(index, 1);
-    }
-  };
 
   // Kill all potentially conflicting ports first using aggressive cleanup
   console.log('[federated-css] cleaning up ports aggressively...');
-  const allPorts = [...reactConsumers.map(c => c.port), ...exposes, ...nextConsumers.map(c => c.port)];
+  const allPorts = [...reactConsumers.map(c => c.port), ...exposes];
   
   // Use aggressive cleanup for all ports
   await aggressiveKillPorts(allPorts);
@@ -201,61 +171,6 @@ async function main() {
     ];
     await waitForReady(procs[procs.length - 1], exposeResources, `expose ${dir}`);
     console.log(`[federated-css] expose ${dir} up at ${port}`);
-  }
-
-  console.log('[federated-css] starting Next consumers (sequential production servers)...');
-  for (const { dir, port } of nextConsumers) {
-    const cwd = path.join('consumers-nextjs', dir);
-    const label = `next ${dir}`;
-    let lastError;
-    const maxAttempts = 3;
-
-    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      console.log(`[federated-css] preparing ${label} on port ${port} (attempt ${attempt}/${maxAttempts})...`);
-      await aggressiveKillPort(port);
-      await delay(1500 * attempt);
-
-      if (attempt === 1) {
-        console.log(`[federated-css] building ${label} for production...`);
-        await new Promise((resolve, reject) => {
-          const buildProc = run('pnpm', ['-C', cwd, 'run', 'build']);
-          buildProc.on('exit', code => (code === 0 ? resolve() : reject(new Error(`${label} build failed (code ${code})`))));
-        });
-      }
-
-      console.log(`[federated-css] ensuring port ${port} is free for ${label}...`);
-      await ensurePortFree(port, 20000);
-      console.log(`[federated-css] starting ${label} with next start...`);
-      const proc = run('pnpm', ['-C', cwd, 'exec', 'next', 'start', '-H', '127.0.0.1', '-p', String(port)]);
-      procs.push(proc);
-
-      try {
-        await waitForReady(proc, [`http://localhost:${port}`], `${label} (port ${port})`);
-        console.log(`[federated-css] ${label} up at ${port}`);
-        break;
-      } catch (error) {
-        lastError = error;
-        console.warn(`[federated-css] ${label} failed to start: ${error.message}`);
-        diagnosePort(port, label);
-        removeProc(proc);
-        try {
-          proc.kill('SIGTERM');
-        } catch (killError) {
-          if (killError && killError.code !== 'ESRCH') {
-            console.warn(`[federated-css] failed to kill ${label}: ${killError.message}`);
-          }
-        }
-        await ensureExit(proc);
-        // Make absolutely sure the port is free before retrying
-        console.log(`[federated-css] clearing port ${port} before retrying ${label}...`);
-        await ensurePortFree(port, 20000);
-        await delay(1500 * attempt);
-
-        if (attempt === maxAttempts) {
-          throw lastError;
-        }
-      }
-    }
   }
 
   console.log('[federated-css] all ports are up.');
