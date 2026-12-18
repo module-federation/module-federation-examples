@@ -1,22 +1,21 @@
 {
   "name": "typescript-react-monorepo-test_host",
   "version": "1.0.0",
-  "description": "host project for import remote package",
+  "description": "Render a remote button and test it with Jest.",
   "main": "./src/index.tsx",
   "author": "m.rastegar",
   "license": "MIT",
   "dependencies": {
-    "@module-federation/typescript": "^3.1.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "scripts": {
     "start": "webpack --watch --config configs/webpack.dev.js",
-    "build": "webpack --progress --config configs/webpack.prod.js",
-    "serve": "webpack serve --config configs/webpack.dev.js",
-    "dev": "npm-run-all --parallel start serve",
+    "build": "webpack --node-env production --progress --config configs/webpack.prod.js",
+    "serve": "webpack serve --node-env development --config configs/webpack.dev.js",
+    "dev": "pnpm run serve",
     "tscheck": "tsc",
-    "test": "jest ",
+    "test": "jest",
     "prestart": "node ../../../scripts/track-demo-run.js",
     "predev": "node ../../../scripts/track-demo-run.js",
     "preserve": "node ../../../scripts/track-demo-run.js"
@@ -26,6 +25,7 @@
     "@babel/preset-env": "7.24.7",
     "@babel/preset-react": "7.24.7",
     "@babel/preset-typescript": "7.24.7",
+    "@module-federation/enhanced": "2.9.5",
     "@testing-library/jest-dom": "6.4.6",
     "@testing-library/react": "16.0.0",
     "@types/jest": "29.5.12",

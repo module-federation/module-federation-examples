@@ -1,22 +1,7 @@
 const path = require('path');
 const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack');
-const {
-  NativeFederationTypeScriptRemote,
-} = require('@module-federation/native-federation-typescript/webpack');
 
 const deps = require('./package.json').dependencies;
-
-const moduleFederationConfig = {
-  experiments: { asyncStartup: true },
-  name: 'moduleFederationTypescript',
-  filename: 'remoteEntry.js',
-  exposes: require('./exposes.json'),
-  shared: {
-    ...deps,
-    react: { singleton: true, eager: true, requiredVersion: deps.react },
-    'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
-  },
-};
 
 module.exports = () => ({
   entry: './src/index',
@@ -59,7 +44,17 @@ module.exports = () => ({
     ],
   },
   plugins: [
-    new ModuleFederationPlugin({ ...moduleFederationConfig, dts: false }),
-    NativeFederationTypeScriptRemote({ moduleFederationConfig }),
+    new ModuleFederationPlugin({
+      experiments: { asyncStartup: true },
+      name: 'moduleFederationTypescript',
+      filename: 'remoteEntry.js',
+      exposes: require('./exposes.json'),
+      shared: {
+        ...deps,
+        react: { singleton: true, eager: true, requiredVersion: deps.react },
+        'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
+      },
+      dts: true,
+    }),
   ],
 });

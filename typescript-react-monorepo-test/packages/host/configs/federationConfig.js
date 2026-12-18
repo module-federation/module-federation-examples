@@ -4,6 +4,7 @@ const federationConfig = REMOTE_URL => {
   return {
     name: 'Host',
     filename: 'remoteEntry.js',
+    experiments: { asyncStartup: true },
 
     remotes: {
       Remote: `Remote@${REMOTE_URL}/remoteEntry.js`,

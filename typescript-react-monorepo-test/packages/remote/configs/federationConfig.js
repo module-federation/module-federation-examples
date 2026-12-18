@@ -3,6 +3,7 @@ const { dependencies } = require('../package.json');
 const federationConfig = {
   name: 'Remote',
   filename: 'remoteEntry.js',
+  experiments: { asyncStartup: true },
   exposes: {
     './Button': './src/components/Button',
   },

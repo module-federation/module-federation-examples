@@ -1,7 +1,6 @@
 const path = require('path');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { FederatedTypesPlugin } = require('@module-federation/typescript');
 const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack');
 
 const dotenv = require('dotenv').config({
@@ -11,6 +10,7 @@ const dotenv = require('dotenv').config({
 const federationConfig = require('./federationConfig');
 
 module.exports = {
+  watchOptions: { ignored: '**/@mf-types/**' },
   entry: {
     main: path.join(__dirname, '../src/index.tsx'),
   },
@@ -48,10 +48,7 @@ module.exports = {
     new webpack.DefinePlugin({
       'process.env': dotenv.parsed,
     }),
-    new ModuleFederationPlugin(federationConfig(process.env.REMOTE_URL)),
-    new FederatedTypesPlugin({
-      federationConfig: federationConfig(process.env.REMOTE_URL),
-    }),
+    new ModuleFederationPlugin(federationConfig(process.env.REMOTE_URL || 'http://localhost:4000')),
     new HtmlWebpackPlugin({
       template: 'public/index.html',
       title: 'Host App',

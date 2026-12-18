@@ -1,20 +1,9 @@
-import type { ReactNode } from 'react';
+import type { RouteObject } from 'react-router-dom';
 import Home from '../pages/Home';
 import Page_2 from '../pages/Page_2';
 import RootLayout from '../components/RootLayout';
 
-type SubRoutChild = {
-  path?: string;
-  element?: ReactNode;
-  children?: SubRoutChild[];
-};
-type PathRoutePropsItems = {
-  path: string;
-  element?: ReactNode;
-  children: SubRoutChild[];
-};
-
-const Local = (): PathRoutePropsItems | {} => {
+const Local = (): RouteObject => {
   return {
     path: '/',
     element: <RootLayout />,

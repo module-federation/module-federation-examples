@@ -1,8 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const webpack = require('webpack');
-const { ModuleFederationPlugin } = webpack.container;
-const { FederatedTypesPlugin } = require('@module-federation/typescript');
+const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack');
 const federationConfig = require('./federationConfig');
 
 const dotenv = require('dotenv').config({
@@ -15,6 +14,7 @@ const initModuleFederationConfig = federationConfig({
 });
 
 module.exports = {
+  watchOptions: { ignored: '**/@mf-types/**' },
   entry: {
     main: path.join(__dirname, '../src/index.tsx'),
   },
@@ -23,6 +23,7 @@ module.exports = {
       {
         test: /\.(js|jsx|tsx|ts)$/,
         loader: 'ts-loader',
+        options: { transpileOnly: process.env.NODE_ENV === 'production' },
         exclude: /node_modules/,
       },
     ],
@@ -38,10 +39,6 @@ module.exports = {
     }),
 
     new ModuleFederationPlugin(initModuleFederationConfig),
-
-    new FederatedTypesPlugin({
-      federationConfig: initModuleFederationConfig,
-    }),
 
     new HtmlWebpackPlugin({
       template: 'public/index.html',

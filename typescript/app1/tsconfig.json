@@ -2,11 +2,12 @@
   "compilerOptions": {
     "sourceMap": true,
     "strict": true,
+    "esModuleInterop": true,
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
       "*": ["./@mf-types/*"]
     }
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "./@mf-types/*"]
 }

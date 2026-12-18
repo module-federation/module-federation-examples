@@ -1,13 +1,14 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const webpack = require('webpack');
-const { FederatedTypesPlugin } = require('@module-federation/typescript');
-const { ModuleFederationPlugin } = webpack.container;
+const { ModuleFederationPlugin } = require('@module-federation/enhanced/webpack');
 const federationConfig = require('./federationConfig');
 
 module.exports = {
   entry: {
     main: path.join(__dirname, '../src/index.tsx'),
+  },
+  output: {
+    path: path.join(__dirname, '../dist'),
   },
   module: {
     rules: [
@@ -20,9 +21,6 @@ module.exports = {
   },
   plugins: [
     new ModuleFederationPlugin(federationConfig),
-    new FederatedTypesPlugin({
-      federationConfig,
-    }),
     new HtmlWebpackPlugin({
       template: 'public/index.html',
       title: 'app2',

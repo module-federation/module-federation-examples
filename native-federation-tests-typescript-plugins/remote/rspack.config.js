@@ -1,20 +1,7 @@
 const path = require('node:path');
 const { ModuleFederationPlugin } = require('@module-federation/enhanced/rspack');
-const {
-  NativeFederationTypeScriptRemote,
-} = require('@module-federation/native-federation-typescript/rspack');
 
 const deps = require('./package.json').dependencies;
-
-const moduleFederationConfig = {
-  name: 'moduleFederationTypescript',
-  filename: 'remoteEntry.js',
-  exposes: require('./exposes.json'),
-  shared: {
-    react: { singleton: true, eager: true, requiredVersion: deps.react },
-    'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
-  },
-};
 
 module.exports = ({ rstestOutput } = {}) => ({
   context: __dirname,
@@ -57,8 +44,14 @@ module.exports = ({ rstestOutput } = {}) => ({
   },
   plugins: [
     new ModuleFederationPlugin({
-      ...moduleFederationConfig,
-      dts: false,
+      name: 'moduleFederationTypescript',
+      filename: 'remoteEntry.js',
+      exposes: require('./exposes.json'),
+      shared: {
+        react: { singleton: true, eager: true, requiredVersion: deps.react },
+        'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
+      },
+      dts: true,
       ...(rstestOutput
         ? {
             filename: 'remoteEntry.cjs',
@@ -66,10 +59,10 @@ module.exports = ({ rstestOutput } = {}) => ({
             runtimePlugins: [require.resolve('@module-federation/node/runtimePlugin')],
             experiments: { asyncStartup: true, optimization: { target: 'node' } },
             dev: false,
+            dts: false,
             manifest: false,
           }
         : {}),
     }),
-    ...(rstestOutput ? [] : [NativeFederationTypeScriptRemote({ moduleFederationConfig })]),
   ],
 });
