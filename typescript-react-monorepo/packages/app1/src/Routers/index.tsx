@@ -1,19 +1,8 @@
-import { ReactNode } from 'react';
+import type { RouteObject } from 'react-router-dom';
 import Home from '../pages/Home';
 import Page_2 from '../pages/Page_2';
 
-type SubRoutChild = {
-  path?: string;
-  element?: ReactNode;
-  children?: SubRoutChild[];
-};
-export type PathRoutePropsItems = {
-  path: string;
-  element?: ReactNode;
-  children: SubRoutChild[];
-};
-
-const Routers = (): PathRoutePropsItems | {} => {
+const Routers = (): RouteObject => {
   return {
     path: 'app-1',
     children: [

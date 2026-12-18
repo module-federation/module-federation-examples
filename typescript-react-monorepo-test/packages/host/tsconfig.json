@@ -14,9 +14,9 @@
     "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
-      "@mfTypes/*": ["./@mf-types/Remote/_types/*"]
+      "*": ["./@mf-types/*"]
     },
     "types": ["@testing-library/jest-dom"]
   },
-  "include": ["src"]
+  "include": ["src", "./@mf-types/*"]
 }

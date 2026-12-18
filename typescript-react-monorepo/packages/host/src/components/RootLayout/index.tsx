@@ -1,10 +1,5 @@
-import { FC } from 'react';
-import RemoteApp1Layout from 'app1/Layout';
-import { LayoutProps } from '@mf-types/app1/_types/components/Layout';
+import Layout from 'app1/Layout';
 
-const Layout: FC<LayoutProps> = props => {
-  return <RemoteApp1Layout {...props} />;
-};
 const RootLayout = () => {
   return (
     <Layout

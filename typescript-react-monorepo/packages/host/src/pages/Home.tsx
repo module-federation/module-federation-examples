@@ -1,15 +1,14 @@
-import React from 'react';
+import RemoteButton from 'app2/Button';
 import { Link } from 'react-router-dom';
-import RemoteButtonProps from '@mf-types/app2/Button';
-const RemoteButton = React.lazy(() => import('app2/Button')) as typeof RemoteButtonProps;
+
 const Home = () => {
   return (
     <div>
-      <h1> App-Host --- Home page</h1>
-      <RemoteButton label="this button from remote" />
+      <h1>Host home</h1>
+      <RemoteButton label="Button from app2" />
       <br />
       <br />
-      <Link to={`page-2`}>App-Host - page-2</Link>
+      <Link to="page-2">Page 2</Link>
     </div>
   );
 };

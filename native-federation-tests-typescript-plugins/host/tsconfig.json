@@ -5,6 +5,7 @@
     "strict": true,
     "jsx": "react-jsx",
     "esModuleInterop": true,
+    "skipLibCheck": true,
     "resolveJsonModule": true,
     "moduleResolution": "node",
     "target": "ESNext",
@@ -13,5 +14,5 @@
       "*": ["./@mf-types/*"]
     }
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "./@mf-types/*"]
 }

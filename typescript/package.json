@@ -2,9 +2,10 @@
   "name": "typescript-repo",
   "private": true,
   "version": "0.0.0",
-  "description": "This example demos a basic host/remote application with TypeScript and also streams types.",
+  "description": "Check a federated React button with the Module Federation CLI and TypeScript.",
   "scripts": {
-    "start": "pnpm --filter typescript_* --parallel start",
+    "start": "concurrently --kill-others \"pnpm --filter typescript_app2 start\" \"pnpm run wait:types && pnpm --filter typescript_app1 start\"",
+    "wait:types": "wait-on --timeout 60000 http-get://localhost:3002/@mf-types.zip",
     "build": "pnpm --filter typescript_* build",
     "serve": "pnpm --filter typescript_* --parallel serve",
     "clean": "pnpm --filter typescript_* --parallel clean",
@@ -14,6 +15,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",
-    "allure-playwright": "^2.15.1"
+    "allure-playwright": "^2.15.1",
+    "concurrently": "8.2.2",
+    "wait-on": "7.2.0"
   }
 }

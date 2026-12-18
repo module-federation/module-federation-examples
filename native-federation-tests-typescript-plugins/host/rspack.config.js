@@ -1,26 +1,11 @@
 const path = require('node:path');
 const { ModuleFederationPlugin } = require('@module-federation/enhanced/rspack');
 const { HtmlRspackPlugin } = require('@rspack/core');
-const {
-  NativeFederationTypeScriptHost,
-} = require('@module-federation/native-federation-typescript/rspack');
 
 const deps = require('./package.json').dependencies;
 
-const moduleFederationConfig = {
-  name: 'moduleFederationHost',
-  filename: 'remoteEntry.js',
-  remotes: {
-    moduleFederationTypescript: 'moduleFederationTypescript@http://localhost:3000/remoteEntry.js',
-  },
-  shared: {
-    ...deps,
-    react: { singleton: true, eager: true, requiredVersion: deps.react },
-    'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
-  },
-};
-
 module.exports = () => ({
+  watchOptions: { ignored: '**/@mf-types/**' },
   entry: './src/index',
   cache: false,
   mode: 'development',
@@ -59,11 +44,20 @@ module.exports = () => ({
   },
   plugins: [
     new ModuleFederationPlugin({
-      ...moduleFederationConfig,
+      name: 'moduleFederationHost',
+      filename: 'remoteEntry.js',
+      remotes: {
+        moduleFederationTypescript:
+          'moduleFederationTypescript@http://localhost:3000/remoteEntry.js',
+      },
+      shared: {
+        ...deps,
+        react: { singleton: true, eager: true, requiredVersion: deps.react },
+        'react-dom': { singleton: true, eager: true, requiredVersion: deps['react-dom'] },
+      },
       experiments: { asyncStartup: true },
-      dts: false,
+      dts: true,
     }),
     new HtmlRspackPlugin({ template: './public/index.html' }),
-    NativeFederationTypeScriptHost({ moduleFederationConfig }),
   ],
 });

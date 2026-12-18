@@ -6,19 +6,12 @@ export type LayoutProps = {
 };
 
 const Layout: React.FC<LayoutProps> = ({ mainSideMenu = [] }) => {
-  console.log('mainSideMenu :>> ', mainSideMenu);
   return (
     <div>
       <ul>
-        {mainSideMenu?.map((item, index) => (
-          <li key={index}>
-            <Link
-              to={{
-                pathname: item.value,
-              }}
-            >
-              {item.label}
-            </Link>
+        {mainSideMenu.map(({ label, value }) => (
+          <li key={value}>
+            <Link to={value}>{label}</Link>
           </li>
         ))}
       </ul>

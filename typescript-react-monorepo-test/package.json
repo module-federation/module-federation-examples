@@ -1,17 +1,17 @@
 {
   "name": "typescript-react-monorepo-test",
-  "description": "This example demos a basic host/remote application with TypeScript and also streams types.",
+  "description": "A React host and remote with built-in Module Federation type sharing and a Jest test.",
   "private": true,
   "scripts": {
     "build": "pnpm --parallel --filter typescript-react-monorepo-test_* run build",
-    "serve": "wsrun --parallel serve",
-    "start": "concurrently \"wsrun --parallel start\" \"wsrun --parallel serve\"",
+    "serve": "pnpm run start",
+    "start": "concurrently --kill-others \"pnpm --filter typescript-react-monorepo-test_remote serve\" \"wait-on --timeout 60000 http-get://localhost:4000/@mf-types.zip && pnpm --filter typescript-react-monorepo-test_host serve\"",
     "prestart": "node ../scripts/track-demo-run.js",
     "preserve": "node ../scripts/track-demo-run.js"
   },
+  "version": "0.0.0",
   "devDependencies": {
     "concurrently": "8.2.2",
-    "wsrun": "5.2.4"
-  },
-  "version": "0.0.0"
+    "wait-on": "7.2.0"
+  }
 }

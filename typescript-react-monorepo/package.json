@@ -1,18 +1,18 @@
 {
   "name": "ts-monorepo",
   "version": "1.0.0",
-  "description": "This example demos a basic host/remote application with TypeScript and also streams types.",
+  "description": "Share typed React routes, a layout and a button across three apps.",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "pnpm --parallel --filter ts-monorepo_* run build",
-    "serve": "wsrun --parallel serve",
-    "start": "concurrently \"wsrun --parallel start\" \"wsrun --parallel serve\"",
+    "build": "pnpm --parallel --filter \"ts-monorepo_*\" run build",
+    "serve": "pnpm run start",
+    "start": "concurrently --kill-others --passthrough-arguments \"pnpm --parallel --filter ts-monorepo_app1 --filter ts-monorepo_app2 run dev {@}\" \"wait-on --timeout 60000 http-get://localhost:3001/@mf-types.zip http-get://localhost:3002/@mf-types.zip && pnpm --filter ts-monorepo_host run dev {@}\" --",
     "prestart": "node ../scripts/track-demo-run.js",
     "preserve": "node ../scripts/track-demo-run.js"
   },
   "devDependencies": {
     "concurrently": "8.2.2",
-    "wsrun": "5.2.4"
+    "wait-on": "7.2.0"
   }
 }
